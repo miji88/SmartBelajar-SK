@@ -32,24 +32,4 @@ enum Bank {
             .filter { $0 >= 0 && $0 != answer }.map(String.init)
         return create(year, "Matematik", index, topic, prompt, String(answer), alternatives, explanation)
     }
-
-    // Each row is "prompt|answer|explanation"; other answers from the same topic
-    // form plausible distractors. Repeated answers are removed before selection.
-    static func fact(_ year: Int, _ subject: String, _ index: Int, _ topic: String,
-                     _ rows: [String]) -> Question {
-        precondition(rows.count == 25, "Each topic must have 25 questions: \(topic)")
-        let parts = rows[index % 25].components(separatedBy: "|")
-        precondition(parts.count == 3 && parts.allSatisfy { !$0.isEmpty })
-        let answer = parts[1]
-        var alternatives: [String] = []
-        for offset in 1..<25 {
-            let candidate = rows[(index % 25 + offset) % 25].components(separatedBy: "|")[1]
-            if candidate != answer && !alternatives.contains(candidate) {
-                alternatives.append(candidate)
-            }
-            if alternatives.count == 3 { break }
-        }
-        precondition(alternatives.count == 3, "Not enough distinct answers in \(topic)")
-        return create(year, subject, index, topic, parts[0], answer, alternatives, parts[2])
-    }
 }

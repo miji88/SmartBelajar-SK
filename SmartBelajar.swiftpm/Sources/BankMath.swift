@@ -4,8 +4,6 @@ enum BankMath {
     static func make(_ year: Int, _ index: Int) -> Question {
         let group = index / 25
         let n = index % 25
-        let a = n + 1
-        let offset = year * 100 + 3 * n
         var topic = ""
         var prompt = ""
         var answer = 0
@@ -23,20 +21,18 @@ enum BankMath {
                 let x = 450 + 11*n, y = 25 + 3*n
                 set("Tolak", "\(x) − \(y) = ?", x-y, "Tolak \(y) daripada \(x) untuk mendapat \(x-y).")
             case 2:
-                let x = 2 + n % 9, y = 2 + n / 9 + n % 7
+                let x = [2, 3, 4, 5, 10][n / 5], y = 2 + n % 5
                 set("Darab", "\(x) × \(y) = ?", x*y, "\(x) kumpulan yang masing-masing ada \(y) bersamaan \(x*y).")
             case 3:
-                let divisor = 2+n%9, quotient = 3+n
+                let divisor = [2, 3, 4, 5, 10][n / 5], quotient = 5 + n % 5
                 set("Bahagi", "\(divisor*quotient) ÷ \(divisor) = ?", quotient, "\(divisor*quotient) dibahagi sama rata kepada \(divisor) kumpulan ialah \(quotient).")
             case 4:
                 let x = 100 + 7*n, y = 45 + 2*n
                 set("Wang", "Aina ada \(x) sen dan menerima \(y) sen lagi. Berapakah jumlah wang dalam sen?", x+y, "\(x) + \(y) = \(x+y) sen.")
             case 5:
-                let h = 8+n%9, minutes = 5*(n/9+1)
-                set("Masa", "Pada jam \(h):00, berapa minit selepas \(minutes) minit?", minutes, "Satu minit kekal satu minit; tempohnya ialah \(minutes) minit.")
-                // Use a distinct, non-tautological time calculation below.
-                let start = 10 + n
-                set("Masa", "Aktiviti bermula minit ke-\(start) dan berakhir minit ke-\(start+5+n%6). Berapa minit tempohnya?", 5+n%6, "Tolak masa mula daripada masa akhir: \(start+5+n%6) − \(start) = \(5+n%6) minit.")
+                let start = 5 + n
+                let end = start + 5 + n % 6
+                set("Masa", "Aktiviti bermula pada 8:\(String(format: "%02d", start)) pagi dan tamat pada 8:\(String(format: "%02d", end)) pagi. Berapa minit tempohnya?", end-start, "Kedua-dua waktu dalam jam yang sama. Tempohnya ialah \(end) − \(start) = \(end-start) minit.")
             case 6:
                 let x = 20+4*n, y = 8+2*n
                 set("Ukuran", "Pita A sepanjang \(x) cm dan pita B sepanjang \(y) cm. Berapa cm jumlah panjang?", x+y, "\(x) + \(y) = \(x+y) cm.")
@@ -86,8 +82,8 @@ enum BankMath {
                 let x=20+5*n, d=2+n%8
                 set("Purata", "Purata bagi \(x-d), \(x) dan \(x+d) ialah?", x, "Jumlah tiga nombor ialah \(3*x). Bahagi dengan 3 = \(x).")
             case 4:
-                let speed=12+n*2, hours=2+n%6
-                set("Kelajuan", "Kenderaan bergerak pada \(speed) km/j selama \(hours) jam. Berapakah jarak (km)?", speed*hours, "Jarak = kelajuan × masa = \(speed*hours) km.")
+                let x = 2 + n % 5, y = 2 + n / 5, right = 3 + n % 4
+                set("Koordinat", "Titik A berada pada (\(x), \(y)). Titik B terletak \(right) unit ke kanan dari A pada garis mengufuk yang sama. Apakah koordinat-x B?", x+right, "Bergerak ke kanan menambah nilai koordinat-x. \(x) + \(right) = \(x+right).")
             case 5:
                 let length=5+n, width=3+n%7
                 set("Luas", "Segi empat tepat panjang \(length) cm dan lebar \(width) cm. Berapa luas (cm²)?", length*width, "Luas = \(length) × \(width) = \(length*width) cm².")
