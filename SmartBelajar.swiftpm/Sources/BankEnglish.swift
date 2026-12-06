@@ -20,7 +20,7 @@ enum BankEnglish {
         for item in reserve where alternatives.count < 3 && item != answer && !alternatives.contains(item) {
             alternatives.append(item)
         }
-        let prompt = "\(stem) [\(contexts[variation])]?"
+        let prompt = "Tahun \(year), \(topic): \(stem) [\(contexts[variation])]?"
         return Bank.create(year, "Bahasa Inggeris", index, topic, prompt, answer, alternatives,
             "The correct answer: \(answer). \(topic).")
     }
