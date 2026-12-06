@@ -14,8 +14,8 @@ enum BankEnglish {
         let topic = topicRows[0]
         let pair = topicRows[entry+1].components(separatedBy: "|")
         let stem = pair[0], answer = pair[1]
-        var alternatives = topicRows.dropFirst().compactMap { $0.components(separatedBy: "|").last }
-            .filter { $0 != answer }
+        var alternatives = Array(Set(topicRows.dropFirst().compactMap { $0.components(separatedBy: "|").last }
+            .filter { $0 != answer })).sorted()
         let reserve = ["not correct","another choice","not applicable","no answer","incorrect"]
         for item in reserve where alternatives.count < 3 && item != answer && !alternatives.contains(item) {
             alternatives.append(item)
