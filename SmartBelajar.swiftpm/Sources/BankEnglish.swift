@@ -1,0 +1,27 @@
+import Foundation
+enum BankEnglish {
+    static let items: [Int: [[String]]] = [
+        2: [["Nouns","Place where children learn|school","Place with many books|library","Place where doctors work|hospital","Place to buy vegetables|market","Place where trains stop|station"],["Plural nouns","Plural of child|children","Plural of foot|feet","Plural of tooth|teeth","Plural of mouse|mice","Plural of person|people"],["Pronouns","___ am happy.|I","___ is my brother.|He","___ is my sister.|She","___ are my friends.|They","___ is a book.|It"],["Verbs","She ___ every day.|reads","He ___ football.|plays","The baby ___ loudly.|cries","A bird ___ in the sky.|flies","My mother ___ dinner.|cooks"],["Opposites","Opposite of hot|cold","Opposite of tall|short","Opposite of fast|slow","Opposite of happy|sad","Opposite of clean|dirty"],["Adjectives","The ice is very ___.|cold","The sun is very ___.|hot","The elephant is ___.|big","The mouse is ___.|small","The pillow is ___.|soft"],["Prepositions","The book is ___ the table.|on","The shoes are ___ the bed.|under","The bird flies ___ the tree.|above","The ball is ___ the box.|inside","The cat sits ___ two chairs.|between"],["Articles","___ apple|an","___ banana|a","___ orange|an","___ book|a","___ umbrella|an"]],
+        4: [["Past tense","Past tense of go|went","Past tense of eat|ate","Past tense of see|saw","Past tense of write|wrote","Past tense of bring|brought"],["Present tense","She ___ to school.|walks","They ___ football.|play","He ___ a letter.|writes","I ___ my homework.|do","The dog ___ loudly.|barks"],["Future tense","Tomorrow I ___ visit Grandma.|will","Tomorrow we ___ play outside.|will","Tomorrow she ___ study.|will","Tomorrow they ___ arrive.|will","Tomorrow he ___ cook.|will"],["Comparatives","Comparative of tall|taller","Comparative of good|better","Comparative of bad|worse","Comparative of heavy|heavier","Comparative of easy|easier"],["Superlatives","Superlative of tall|tallest","Superlative of good|best","Superlative of bad|worst","Superlative of large|largest","Superlative of happy|happiest"],["Prepositions","The bag is ___ the chair.|under","She sits ___ Ali and Ben.|between","The picture is ___ the wall.|on","The cat hides ___ the box.|inside","The clock is ___ the door.|above"],["Conjunctions","I stayed home ___ I was sick.|because","Would you like tea ___ coffee?|or","Ali ___ Siti are friends.|and","It rained ___ we played indoors.|so","She is tired ___ she will finish.|but"],["Vocabulary","A person who teaches|teacher","A person who heals patients|doctor","A person who grows crops|farmer","A person who cooks professionally|chef","A person who fights fires|firefighter"]],
+        6: [["Conditionals","If it rains, we ___ indoors.|will stay","If she studies, she ___ the test.|will pass","If they hurry, they ___ on time.|will arrive","If you practise, you ___ better.|will improve","If he saves money, he ___ a bicycle.|will buy"],["Past tense","Past tense of choose|chose","Past tense of begin|began","Past tense of break|broke","Past tense of catch|caught","Past tense of teach|taught"],["Present perfect","I have ___ my work.|finished","She has ___ the letter.|written","They have ___ lunch.|eaten","He has ___ home.|gone","We have ___ the film.|seen"],["Comparatives","Comparative of difficult|more difficult","Comparative of beautiful|more beautiful","Comparative of little|less","Comparative of much|more","Comparative of far|further"],["Modal verbs","You ___ obey traffic rules.|must","You ___ borrow my pen.|may","She ___ swim well.|can","You ___ see a doctor.|should","We ___ leave early.|might"],["Connectives","He was ill; ___, he came.|however","She worked hard; ___, she succeeded.|therefore","___ it rained, they played.|although","We waited ___ the bus arrived.|until","I revised ___ I wanted to improve.|because"],["Passive voice","Passive: The chef cooked the food.|The food was cooked by the chef","Passive: Ali cleaned the room.|The room was cleaned by Ali","Passive: The girl wrote a letter.|A letter was written by the girl","Passive: They built the bridge.|The bridge was built by them","Passive: The teacher praised Sam.|Sam was praised by the teacher"],["Vocabulary","Someone who studies stars|astronomer","Someone who designs buildings|architect","Someone who studies living things|biologist","Someone who writes books|author","Someone who studies rocks|geologist"]],
+    ]
+    static let contexts: [String] = ["in exercise one","in exercise two","in exercise three","in exercise four","in exercise five"]
+    static func make(_ year: Int, _ index: Int) -> Question {
+        let block = index / 25
+        let entry = index % 5
+        let variation = (index % 25) / 5
+        let topicRows = items[year]![block]
+        let topic = topicRows[0]
+        let pair = topicRows[entry+1].components(separatedBy: "|")
+        let stem = pair[0], answer = pair[1]
+        var alternatives = topicRows.dropFirst().compactMap { $0.components(separatedBy: "|").last }
+            .filter { $0 != answer }
+        let reserve = ["not correct","another choice","not applicable","no answer","incorrect"]
+        for item in reserve where alternatives.count < 3 && item != answer && !alternatives.contains(item) {
+            alternatives.append(item)
+        }
+        let prompt = "\(stem) [\(contexts[variation])]?"
+        return Bank.create(year, "Bahasa Inggeris", index, topic, prompt, answer, alternatives,
+            "The correct answer: \(answer). \(topic).")
+    }
+}
