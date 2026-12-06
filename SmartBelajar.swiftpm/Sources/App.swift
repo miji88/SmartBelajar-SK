@@ -1,14 +1,6 @@
 import SwiftUI
 import PencilKit
 
-struct Question: Identifiable {
-    let id: String
-    let topic: String
-    let prompt: String
-    let options: [String]
-    let answer: String
-    let explanation: String
-}
 struct Result: Codable, Identifiable {
     var id = UUID()
     let year: Int
@@ -31,7 +23,7 @@ struct Home: View {
     @State private var playing = false
     @State private var history = false
     @State private var topic = "Semua"
-    let subjects = ["Matematik", "Sains", "Bahasa Melayu", "English"]
+    let subjects = ["Matematik", "Sains", "Bahasa Melayu", "Bahasa Inggeris"]
     var results: [Result] { (try? JSONDecoder().decode([Result].self, from: stored)) ?? [] }
     var bank: [Question] { Bank.questions(year, subject) }
     var topics: [String] { ["Semua"] + Array(Set(bank.map(\.topic))).sorted() }
