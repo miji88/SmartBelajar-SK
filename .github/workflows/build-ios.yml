@@ -1,0 +1,80 @@
+
+name: Build Smart Belajar iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: |
+          cat > project.yml <<'EOF'
+          name: SmartBelajar
+          options:
+            deploymentTarget:
+              iOS: "16.0"
+          targets:
+            SmartBelajar:
+              type: application
+              platform: iOS
+              sources:
+                - path: SmartBelajar.swiftpm/Sources
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.family.smartbelajar
+                  PRODUCT_NAME: SmartBelajar
+                  SWIFT_VERSION: "5.0"
+                  TARGETED_DEVICE_FAMILY: "2"
+                  GENERATE_INFOPLIST_FILE: YES
+                  INFOPLIST_KEY_CFBundleDisplayName: Smart Belajar SK
+                  INFOPLIST_KEY_UILaunchScreen_Generation: YES
+                  MARKETING_VERSION: "1.0"
+                  CURRENT_PROJECT_VERSION: "1"
+                  CODE_SIGNING_ALLOWED: NO
+                  CODE_SIGNING_REQUIRED: NO
+          EOF
+
+          xcodegen generate
+
+      - name: Build iPad application
+        run: |
+          xcodebuild \
+            -project SmartBelajar.xcodeproj \
+            -scheme SmartBelajar \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Create unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/SmartBelajar.app Payload/
+          zip -qr SmartBelajar.ipa Payload
+          ls -lh SmartBelajar.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartBelajar-iPad
+          path: SmartBelajar.ipa
+          retention-days: 7
