@@ -4,7 +4,7 @@ name: Build Smart Belajar iOS
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, dev/v1.0-build2]
 
 permissions:
   contents: read
@@ -17,6 +17,15 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+
+      - name: Validate 2400 questions and check Swift syntax
+        run: |
+          swiftc -frontend -parse SmartBelajar.swiftpm/Sources/*.swift
+          swiftc -O -o /tmp/validate-bank \\
+            SmartBelajar.swiftpm/Sources/Question.swift \\
+            SmartBelajar.swiftpm/Sources/Bank*.swift \\
+            Tests/ValidateBank.swift
+          /tmp/validate-bank
 
       - name: Install XcodeGen
         run: brew install xcodegen
